@@ -1,0 +1,13 @@
+# Arquivos de cache do Python
+*.pyc
+__pycache__/
+
+# Variáveis de ambiente (senhas, chaves)
+.env
+
+# Arquivos de dump do banco com dados (não subir)
+*.sql
+!banco_estrutura.sql  
+
+# Outros arquivos que não precisam no GitHub
+.vscode/
