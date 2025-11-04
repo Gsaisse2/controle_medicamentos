@@ -5,10 +5,7 @@ import os
 caminho_modulos = os.path.abspath("../backend/python")
 sys.path.append(caminho_modulos)
 
-from alerta_estoque import alerta_estoque
+from estoque import alerta_estoque
 
 # Mostrar medicamentos com estoque <= 10
 alerta_estoque(limite=10)
-
-# Mostrar medicamentos com estoque <= 50
-alerta_estoque(limite=50)

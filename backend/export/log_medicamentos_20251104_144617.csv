@@ -1,0 +1,12 @@
+id,nome_medicamento,campo_alterado,valor_antigo,valor_novo,alterado_por,data_alteracao
+9,Paracetamol,preco_original,14.90,14.9,Lilith,2025-11-04 14:18:04
+10,Paracetamol,laboratorio,EdssdesdeeeMS Pharsma,EdsseeMS Pharsma,Lilith,2025-11-04 14:18:04
+11,Paracetamol,qtd_estoque,8.0,9.0,Lilith,2025-11-04 14:18:04
+7,Paracetamol,preco_original,14.90,14.9,Lilith,2025-11-04 14:08:36
+8,Paracetamol,qtd_estoque,58,8,Lilith,2025-11-04 14:08:36
+6,Paracetamol,preco_original,14.90,14.9,Lilith,2025-11-01 21:11:02
+3,Paracetamol,preco_original,14.90,14.9,Lilith,2025-11-01 20:54:42
+4,Paracetamol,laboratorio,EMS Pharma,EdssdesdeeeMS Pharsma,Lilith,2025-11-01 20:54:42
+5,Paracetamol,qtd_estoque,18,8,Lilith,2025-11-01 20:54:42
+2,Paracetamol,preco_original,14.90,14.9,sistema,2025-11-01 20:54:19
+1,Paracetamol,preco_original,14.90,14.9,sistema,2025-11-01 20:49:29

@@ -5,7 +5,7 @@ import os
 caminho_modulos = os.path.abspath("../backend/python")
 sys.path.append(caminho_modulos)
 
-from historico_tabulado import listar_historico_tabulado
+from consultas import listar_historico_tabulado
 
 
 listar_historico_tabulado()

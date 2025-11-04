@@ -1,7 +1,13 @@
+#movimentar_estoque, alerta_estoque
 from db import conectar
 from mysql.connector import Error
+from tabulate import tabulate
+import csv
+import os
+from datetime import datetime
 
-def movimentar_estoque(medicamento_id, tipo, quantidade, observacao=None):#função para registrar movimentação de estoque
+#função para registrar movimentação de estoque
+def movimentar_estoque(medicamento_id, tipo, quantidade, observacao=None):
     if tipo not in ('entrada', 'saida'): #verifica se o tipo é válido
         print("Erro: tipo deve ser 'entrada' ou 'saida'.")
         return
@@ -51,6 +57,34 @@ def movimentar_estoque(medicamento_id, tipo, quantidade, observacao=None):#funç
         print("Erro na movimentação:", e)
         if conn:
             conn.rollback()
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+#Lista medicamentos com estoque menor ou igual ao limite.
+def alerta_estoque(limite=10): 
+ 
+    try:
+        conn = conectar()
+        if not conn:
+            return
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT id, nome, qtd_estoque FROM medicamentos WHERE qtd_estoque <= %s", (limite,))
+        resultados = cursor.fetchall()
+
+        if not resultados:
+            print("Nenhum medicamento com estoque baixo.")
+            return
+
+        print("Medicamentos com estoque baixo:")
+        for id_, nome, estoque in resultados:
+            print(f"ID:{id_:3} | {nome:20} | Estoque:{estoque}")
+
+    except Error as e:
+        print("Erro no alerta de estoque:", e)
     finally:
         if cursor:
             cursor.close()

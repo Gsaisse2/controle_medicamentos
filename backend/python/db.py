@@ -3,10 +3,11 @@ from mysql.connector import Error
 
 def conectar():
     try:
+        password =("Digite a senha do banco de dados: ")
         conexao = mysql.connector.connect(
             host="localhost",
             user="root",
-            password="Gsaisse@",
+            password='Gsaisse@',
             database="controle_medicamentos"
         )
         return conexao
